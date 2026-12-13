@@ -1,0 +1,451 @@
+:root {
+  --paper: #f4efe4;
+  --ink: #111111;
+  --ink-muted: #5a564e;
+  --vermilion: #cc5500;
+  --border-strong: #111111;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  width: min(440px, 86vw);
+  border: 1px solid var(--border-strong);
+  padding: 20px 22px;
+  background: var(--paper);
+}
+
+.preloader-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.preloader-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(17, 17, 17, 0.12);
+  overflow: hidden;
+}
+
+.preloader-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--vermilion);
+  transition: width 0.12s linear;
+}
+
+/* Scroll Sequence Stage */
+.scroll-stage {
+  position: relative;
+  width: 100%;
+  background-color: var(--stage-bg, var(--paper));
+}
+
+.scroll-stage--hero {
+  height: 380vh;
+  --stage-bg: var(--paper);
+}
+
+.scroll-stage--about {
+  height: 1380vh;
+  --stage-bg: #080806;
+}
+
+.stage-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--stage-bg, var(--paper));
+}
+
+.stage-frame {
+  position: relative;
+  width: min(100vw, 177.7778vh);
+  width: min(100vw, 177.7778dvh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Intro "HELLO." Overlay (smoothly removed on scroll) */
+.hello-overlay {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.hello-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 0.85cqw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin-bottom: 0.9cqw;
+}
+
+.hello-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(46px, 11.5cqw, 220px);
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.hello-dot {
+  color: var(--vermilion);
+}
+
+.hello-scroll {
+  margin-top: 1.4cqw;
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 0.85cqw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+  animation: hello-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes hello-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* "I'M" Overlay aligned flush-left above PRAPTHI */
+.im-overlay {
+  position: absolute;
+  left: 4.69%;
+  bottom: 78.7%;
+  z-index: 10;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 2.55cqw, 48px);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Completed Hero Bio Typewriter */
+.bio-overlay {
+  position: absolute;
+  left: 4.32%;
+  top: 74.9%;
+  margin: 0;
+  z-index: 10;
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 1.56cqw, 30px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #1c1b19;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Driving Car Track & Sprite */
+.car-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.7%;
+  height: 24%;
+  z-index: 12;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.car-rig {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 22.5%;
+  aspect-ratio: 1157 / 517;
+  transform: translate3d(-115%, 0, 0);
+  will-change: transform;
+}
+
+.car-shadow {
+  position: absolute;
+  left: 11%;
+  right: 8%;
+  bottom: -2%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.34) 0%, rgba(17, 17, 17, 0.12) 55%, rgba(17, 17, 17, 0) 78%);
+  filter: blur(2px);
+}
+
+.car-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.car-wheel {
+  position: absolute;
+  top: 57.64%;
+  width: 17.03%;
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.car-wheel--rear {
+  left: 14.69%;
+}
+
+.car-wheel--front {
+  left: 74.33%;
+}
+
+/* Crisp Vector Rust Orange Circle on Final Sequence */
+.contact-circle {
+  position: absolute;
+  left: 64.55%;
+  top: 29.5%;
+  width: 29.35%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 12;
+  background: radial-gradient(
+    circle at 36% 32%,
+    #df650c 0%,
+    #cc5500 58%,
+    #aa4300 100%
+  );
+  box-shadow: 0 0 48px rgba(204, 85, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Crisp Contact Overlay on Final Sequence */
+.contact-overlay {
+  position: absolute;
+  left: 3.2%;
+  top: 13.5%;
+  width: 55%;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5cqw;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.contact-heading {
+  margin: 0 0 0.25cqw;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6.9cqw, 134px);
+  line-height: 0.91;
+  letter-spacing: 0.012em;
+  color: #f4efe4;
+  text-transform: uppercase;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.contact-heading span {
+  color: var(--vermilion);
+}
+
+.contact-overlay.is-active {
+  pointer-events: auto;
+}
+
+.contact-copy {
+  margin: 0;
+  max-width: 50ch;
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 1.38cqw, 26px);
+  line-height: 1.48;
+  color: rgba(244, 239, 228, 0.9);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.contact-lead {
+  display: block;
+  margin-top: 0.8cqw;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.contact-badge {
+  display: inline-block;
+  padding: 0.48cqw 1.15cqw;
+  background: var(--vermilion);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.95cqw, 38px);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52cqw;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.contact-links a {
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 1.32cqw, 25px);
+  line-height: 1.42;
+  color: rgba(244, 239, 228, 0.92);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-links a span {
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.contact-links a:hover {
+  color: var(--vermilion);
+}
+
+.contact-resume {
+  margin-top: 0.4cqw;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85cqw 1.7cqw;
+  border: 1px solid var(--vermilion);
+  background: rgba(204, 85, 0, 0.08);
+  color: #f4efe4;
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 1.1cqw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  opacity: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  will-change: opacity, transform;
+}
+
+.contact-resume:hover {
+  background: var(--vermilion);
+  color: #ffffff;
+}
+
+.contact-meta {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.meta-chip {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.68cqw, 13px);
+  letter-spacing: 0.1em;
+  color: rgba(244, 239, 228, 0.68);
+  padding: 0.28cqw 0.6cqw;
+  border: 1px solid rgba(244, 239, 228, 0.24);
+  background: rgba(8, 8, 6, 0.72);
+}
+
+.meta-chip--top {
+  left: 61.5%;
+  top: 15.2%;
+}
+
+.meta-chip--mid {
+  left: 58.5%;
+  top: 75.5%;
+}
+
+.meta-chip--bot {
+  left: 51.8%;
+  top: 89.0%;
+  border: none;
+  background: transparent;
+  padding: 0;
+}

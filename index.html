@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prapthi Praveen Hegde — Full-Stack Developer | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-inner">
+      <div class="preloader-meta">
+        <span>PRAPTHI PRAVEEN HEGDE</span>
+        <span id="loader-count">[ LOADING 00 / 42 ]</span>
+      </div>
+      <div class="preloader-track">
+        <div id="loader-bar" class="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Slide 1: Hero Scroll-Driven Frame Sequence -->
+    <section id="hero-sequence" class="scroll-stage scroll-stage--hero" aria-label="Hero scroll animation">
+      <div class="stage-viewport">
+        <div class="stage-frame">
+          <canvas id="sequence-canvas" class="stage-canvas"></canvas>
+
+          <!-- Intro Greeting (fades out smoothly on scroll) -->
+          <div id="hello-overlay" class="hello-overlay" aria-hidden="true">
+            <span class="hello-eyebrow">[ WELCOME ]</span>
+            <h1 class="hello-title">HELLO<span class="hello-dot">.</span></h1>
+            <span class="hello-scroll">↓ SCROLL TO BEGIN</span>
+          </div>
+
+          <!-- "I'M" label aligned above PRAPTHI -->
+          <div id="im-overlay" class="im-overlay" aria-hidden="true">I'M</div>
+
+          <!-- Completed bio sentence (scroll-synced typewriter) -->
+          <p id="bio-overlay" class="bio-overlay" aria-hidden="true">
+            <span id="bio-line-1"></span><br /><span id="bio-line-2"></span>
+          </p>
+
+          <!-- Driving SUV along bottom track -->
+          <div class="car-track" aria-hidden="true">
+            <div id="car-rig" class="car-rig">
+              <div class="car-shadow"></div>
+              <img src="assets/car-full.png" alt="" class="car-body" decoding="async" />
+              <img id="wheel-rear" src="assets/car-wheel.png" alt="" class="car-wheel car-wheel--rear" decoding="async" />
+              <img id="wheel-front" src="assets/car-wheel.png" alt="" class="car-wheel car-wheel--front" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: About Me -> Skills -> Contact Scroll Sequence -->
+    <section id="about-sequence" class="scroll-stage scroll-stage--about" aria-label="About, skills, and contact scroll animation">
+      <div class="stage-viewport">
+        <div class="stage-frame">
+          <canvas id="about-canvas" class="stage-canvas"></canvas>
+
+          <!-- Crisp Vector Rust Orange Circle for Slide 3 Ending -->
+          <div id="contact-circle" class="contact-circle" aria-hidden="true"></div>
+
+          <!-- Crisp Contact Overlay for Slide 3 Ending -->
+          <div id="contact-overlay" class="contact-overlay">
+            <h2 id="contact-heading" class="contact-heading">
+              LET'S BUILD<br /><span>SOMETHING.</span>
+            </h2>
+
+            <p id="contact-copy" class="contact-copy">
+              Got an interesting idea, a cool project, or just want to talk tech?
+              I'm always open to connecting, collaborating, and creating something meaningful.
+              <span class="contact-lead">Have an idea? Let's make it happen.</span>
+            </p>
+
+            <div id="contact-badge" class="contact-badge">GET IN TOUCH</div>
+
+            <div id="contact-links" class="contact-links">
+              <a href="mailto:phprapthi@gmail.com"><span>Email:</span> phprapthi@gmail.com</a>
+              <a href="https://github.com/phprapthi-commits" target="_blank" rel="noopener noreferrer"><span>GitHub:</span> github.com/phprapthi-commits</a>
+              <a href="https://www.linkedin.com/in/prapthi-ph-382539342" target="_blank" rel="noopener noreferrer"><span>LinkedIn:</span> linkedin.com/in/prapthi-ph-382539342</a>
+            </div>
+
+            <a
+              id="contact-resume"
+              class="contact-resume"
+              href="https://drive.google.com/file/d/1KIxXzfqrriFpzKOPVYns5_cIIZf5sbWE/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              [ DOWNLOAD MY RESUME ↓ ]
+            </a>
+          </div>
+
+          <div id="contact-meta" class="contact-meta" aria-hidden="true">
+            <span class="meta-chip meta-chip--top">[ EST // 2026 ]</span>
+            <span class="meta-chip meta-chip--mid">[ AVAILABLE // OPEN ]</span>
+            <span class="meta-chip meta-chip--bot">AI × CODE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
